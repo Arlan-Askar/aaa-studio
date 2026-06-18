@@ -1,0 +1,11 @@
+{
+  "name": "AAA Studio",
+  "short_name": "AAA",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "theme_color": "#5A45F2",
+  "background_color": "#F6F4EF",
+  "display": "standalone"
+}

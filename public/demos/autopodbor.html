@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АвтоПодбор — проверенные авто под ключ</title>
+<meta name="description" content="Подбор автомобиля под ключ: поиск, диагностика, проверка истории, осмотр и торг. Без скрученного пробега и переплат.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#13171F; --ink-2:#1C2230; --ink-3:#272F40;
+  --paper:#F5F6F8; --white:#FFFFFF;
+  --text:#13171F; --muted:#5C6675; --muted-2:#8A93A2;
+  --blue:#2F6BFF; --blue-deep:#1B49C2; --blue-soft:#E9F0FF;
+  --green:#159B6B; --green-soft:#E5F5EE;
+  --risk:#E0473C; --risk-soft:#FCEDEB;
+  --line:rgba(19,23,31,.10);
+  --line-dark:rgba(255,255,255,.12);
+  --r:14px; --r-sm:10px; --maxw:1120px;
+  --shadow:0 18px 50px -24px rgba(19,23,31,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--paper);
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:8px}
+.eyebrow.on-dark{color:#7CA0FF}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
+  padding:14px 22px;border-radius:var(--r-sm);border:1px solid transparent;cursor:pointer;
+  transition:transform .15s ease,background .15s ease,box-shadow .15s ease;font-family:'Inter',sans-serif}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(47,107,255,.7)}
+.btn-primary:hover{background:var(--blue-deep)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{background:rgba(19,23,31,.04)}
+.btn-ghost.on-dark{color:#fff;border-color:var(--line-dark)}
+.btn-ghost.on-dark:hover{background:rgba(255,255,255,.07)}
+.tg-ico{width:18px;height:18px;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(245,246,248,.82);
+  backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+header.scrolled{border-color:var(--line);background:rgba(245,246,248,.92)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:14.5px;color:var(--muted);font-weight:500;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.burger{display:none;background:none;border:none;cursor:pointer;color:var(--ink);padding:6px}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(900px 480px at 78% -8%,rgba(47,107,255,.20),transparent 60%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;
+  align-items:center;padding:84px 0 92px}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:700;margin:18px 0 22px}
+.hero h1 .hl{color:#fff;border-bottom:3px solid var(--blue);padding-bottom:2px}
+.hero-sub{font-size:clamp(16px,1.5vw,18.5px);color:#C2C9D6;max-width:520px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 38px}
+.stats{display:flex;gap:34px;flex-wrap:wrap}
+.stat .n{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#fff;line-height:1}
+.stat .l{font-size:13.5px;color:var(--muted-2);margin-top:6px}
+
+/* signature: verdict card */
+.verdict{background:var(--white);color:var(--text);border-radius:18px;padding:22px;box-shadow:var(--shadow);
+  position:relative}
+.verdict-top{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:16px;border-bottom:1px solid var(--line)}
+.verdict-top .ttl{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.verdict-top .car{font-size:13px;color:var(--muted)}
+.verdict-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:14.5px}
+.verdict-row + .verdict-row{border-top:1px solid var(--line)}
+.verdict-row .k{color:var(--muted);display:flex;align-items:center;gap:10px}
+.verdict-row .v{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--green)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.seal{position:absolute;top:-16px;right:-12px;background:var(--green);color:#fff;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;
+  padding:9px 16px;border-radius:999px;box-shadow:0 12px 24px -10px rgba(21,155,107,.7);
+  transform:rotate(4deg);display:flex;align-items:center;gap:7px}
+
+/* sections */
+section{padding:88px 0}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(26px,3vw,38px);margin:14px 0 0}
+.sec-head p{color:var(--muted);font-size:17px;margin-top:14px}
+
+/* risks */
+.risk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.risk{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.risk .ic{width:44px;height:44px;border-radius:11px;background:var(--risk-soft);color:var(--risk);
+  display:grid;place-items:center;margin-bottom:16px}
+.risk h3{font-size:17px;margin-bottom:8px}
+.risk p{font-size:14px;color:var(--muted)}
+.risk .fix{margin-top:14px;font-size:13.5px;font-weight:600;color:var(--green);
+  display:flex;align-items:flex-start;gap:7px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.step{padding:0 22px;border-left:1px solid var(--line);position:relative}
+.step:first-child{padding-left:0;border-left:none}
+.step .num{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.06em}
+.step h3{font-size:17px;margin:16px 0 9px}
+.step p{font-size:14px;color:var(--muted)}
+
+/* includes */
+.inc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inc{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--r);padding:20px 22px}
+.inc .ic{width:36px;height:36px;flex:none;border-radius:9px;background:var(--blue-soft);color:var(--blue);
+  display:grid;place-items:center}
+.inc h3{font-size:15.5px;margin-bottom:4px}
+.inc p{font-size:13.5px;color:var(--muted)}
+.inc.guarantee{background:var(--green-soft);border-color:transparent}
+.inc.guarantee .ic{background:#fff;color:var(--green)}
+.inc.guarantee h3{color:#0E5C42}
+.inc.guarantee p{color:#2C7A5E}
+
+/* bot */
+.bot{background:var(--ink);color:#fff;border-radius:24px;overflow:hidden}
+.bot-grid{display:grid;grid-template-columns:1fr .82fr;gap:48px;align-items:center;padding:56px}
+.bot h2{font-size:clamp(24px,2.6vw,34px);margin:16px 0 16px;color:#fff}
+.bot p{color:#C2C9D6;font-size:16.5px;max-width:420px;margin-bottom:28px}
+.phone{background:var(--ink-2);border:1px solid var(--line-dark);border-radius:22px;padding:18px;max-width:340px;margin-left:auto}
+.phone-top{display:flex;align-items:center;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--line-dark);margin-bottom:16px}
+.phone-top .av{width:30px;height:30px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.phone-top .nm{font-size:13.5px;font-weight:600}
+.phone-top .st{font-size:11.5px;color:#7CFFB0}
+.msg{font-size:13.5px;padding:10px 13px;border-radius:13px;margin-bottom:9px;max-width:84%;line-height:1.45}
+.msg.in{background:var(--ink-3);color:#E7EBF2;border-bottom-left-radius:4px}
+.msg.out{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.in.res{display:flex;align-items:center;gap:8px}
+
+/* cars */
+.car-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .ph{height:172px;background:linear-gradient(135deg,#EDEFF3,#DFE3EA);display:grid;place-items:center;
+  color:var(--muted-2);position:relative}
+.card .chip{position:absolute;top:14px;left:14px;background:var(--green);color:#fff;font-size:12px;font-weight:600;
+  padding:5px 11px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.card-body{padding:18px 20px 22px}
+.card-body .m{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16.5px}
+.card-body .pr{font-size:19px;font-weight:600;color:var(--blue);margin:6px 0 12px}
+.card-body .res{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+
+/* numbers band */
+.band{background:var(--ink-2);color:#fff;border-radius:24px;padding:48px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.band .n{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:#fff;line-height:1}
+.band .l{font-size:14px;color:var(--muted-2);margin-top:9px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:22px 4px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  font-family:'Space Grotesk',sans-serif;font-size:17.5px;font-weight:600;color:var(--text)}
+.q .ai{flex:none;transition:transform .25s ease;color:var(--blue)}
+.q[aria-expanded="true"] .ai{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.q .a p{padding:0 4px 22px;color:var(--muted);font-size:15.5px;max-width:640px}
+
+/* final cta */
+.final{background:var(--ink);color:#fff;text-align:center;border-radius:24px;padding:72px 32px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 360px at 50% 0,rgba(47,107,255,.22),transparent 62%)}
+.final h2{position:relative;font-size:clamp(26px,3.4vw,42px);max-width:680px;margin:0 auto 16px;color:#fff}
+.final p{position:relative;color:#C2C9D6;font-size:17px;max-width:480px;margin:0 auto 32px}
+.final .btn{position:relative}
+
+/* footer */
+footer{padding:56px 0 40px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot .brand{color:var(--text);margin-bottom:12px}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap;font-size:14.5px}
+.foot-links a:hover{color:var(--text)}
+.disclaimer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding:60px 0 70px}
+  .verdict{max-width:420px}
+  .risk-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:28px 0}
+  .step{padding:0 20px}.step:nth-child(odd){padding-left:0;border-left:none}
+  .inc-wrap{grid-template-columns:1fr}
+  .bot-grid{grid-template-columns:1fr;gap:34px;padding:38px}
+  .phone{margin:0 auto}
+  .car-grid{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr 1fr;padding:36px}
+}
+@media (max-width:680px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .risk-grid{grid-template-columns:1fr}
+  section{padding:62px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17l1.2-5.2a2 2 0 0 1 1.95-1.55h4.7a2 2 0 0 1 1.95 1.55L17.5 17M7 13.5h10"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>
+      </span>
+      АвтоПодбор
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#how">Как работает</a>
+      <a href="#includes">Что входит</a>
+      <a href="#cars">Примеры</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://t.me/AvtoExpertkz" target="_blank" rel="noopener">
+        <svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.5 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>
+        Подобрать авто
+      </a>
+      <button class="burger" id="burger" aria-label="Меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow on-dark">Подбор авто под ключ · Алматы</span>
+      <h1>Купите <span class="hl">проверенную</span> машину — без скрученного пробега и переплат</h1>
+      <p class="hero-sub">Берём на себя поиск, диагностику, проверку истории, осмотр и торг. Вы получаете готовый автомобиль и спокойствие — а не лотерею с незнакомцем на парковке.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/AvtoExpertkz" target="_blank" rel="noopener">
+          <svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.5 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>
+          Подобрать авто в Telegram
+        </a>
+        <a class="btn btn-ghost on-dark" href="#how">Как мы работаем</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">200+</div><div class="l">подобранных авто</div></div>
+        <div class="stat"><div class="n">−8%</div><div class="l">средняя экономия от цены</div></div>
+        <div class="stat"><div class="n">15</div><div class="l">параметров проверки</div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="verdict">
+        <div class="seal" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>
+          ПРОВЕРЕНО
+        </div>
+        <div class="verdict-top">
+          <div>
+            <div class="ttl">Отчёт о проверке</div>
+            <div class="car">Toyota Camry · 2019 · 86 000 км</div>
+          </div>
+        </div>
+        <div class="verdict-row"><span class="k"><span class="dot"></span>Реальный пробег</span><span class="v">совпадает</span></div>
+        <div class="verdict-row"><span class="k"><span class="dot"></span>История ДТП</span><span class="v">чистая</span></div>
+        <div class="verdict-row"><span class="k"><span class="dot"></span>Залог и арест</span><span class="v">нет</span></div>
+        <div class="verdict-row"><span class="k"><span class="dot"></span>Техническая диагностика</span><span class="v">пройдена</span></div>
+        <div class="verdict-row"><span class="k"><span class="dot"></span>Торг от вашего имени</span><span class="v">−600 000 ₸</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="risks">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Зачем это нужно</span>
+      <h2>Покупка с рук — это риск. Мы убираем каждый из них.</h2>
+      <p>Четыре главные ловушки вторичного рынка — и что мы делаем, чтобы вы в них не попали.</p>
+    </div>
+    <div class="risk-grid">
+      <div class="risk reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M12 2h0M9 2h6"/></svg></div>
+        <h3>Скрученный пробег</h3>
+        <p>Реальный пробег часто в 2–3 раза больше, чем на одометре.</p>
+        <p class="fix"><span>✓</span>Сверяем пробег по сервисным и страховым базам</p>
+      </div>
+      <div class="risk reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 21h20L12 2z"/><path d="M12 9v5M12 17h0"/></svg></div>
+        <h3>Скрытые ДТП и ремонт</h3>
+        <p>Перекрашенный кузов и серьёзные аварии скрывают при продаже.</p>
+        <p class="fix"><span>✓</span>Толщиномер, диагностика и проверка истории</p>
+      </div>
+      <div class="risk reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Залог, арест, ограничения</h3>
+        <p>Машину могут забрать после покупки из-за долгов прежнего владельца.</p>
+        <p class="fix"><span>✓</span>Проверяем юридическую чистоту до сделки</p>
+      </div>
+      <div class="risk reveal">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Переплата</h3>
+        <p>Без знания рынка легко заплатить выше реальной стоимости.</p>
+        <p class="fix"><span>✓</span>Торгуемся от вашего имени по рыночной цене</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--white)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Процесс</span>
+      <h2>Как это работает</h2>
+      <p>Вся работа начинается с одного сообщения в Telegram. Дальше — наша зона ответственности.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Заявка в боте</h3><p>Расскажите бюджет, марку и для чего нужна машина.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Подбор</h3><p>Находим лучшие варианты на рынке под ваши критерии.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Проверка</h3><p>Пробиваем историю и проводим техническую диагностику.</p></div>
+      <div class="step reveal"><div class="num">04</div><h3>Осмотр</h3><p>Выезжаем на место и смотрим автомобиль вживую.</p></div>
+      <div class="step reveal"><div class="num">05</div><h3>Сделка</h3><p>Торгуемся от вашего имени и сопровождаем оформление.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="includes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Что входит в услугу</span>
+      <h2>Вы получаете не машину, а уверенность</h2>
+    </div>
+    <div class="inc-wrap">
+      <div class="inc reveal"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><div><h3>Проверка истории</h3><p>Пробег, ДТП, количество владельцев, ограничения.</p></div></div>
+      <div class="inc reveal"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>Юридическая чистота</h3><p>Залог, арест, обременения — проверяем до сделки.</p></div></div>
+      <div class="inc reveal"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5 5L4 17v3h3l5.7-5.7a4 4 0 0 0 5-5z"/></svg></div><div><h3>Техническая диагностика</h3><p>Осмотр на оборудовании: кузов, двигатель, подвеска.</p></div></div>
+      <div class="inc reveal"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h3>Торг от вашего имени</h3><p>Сбиваем цену до рыночной — обычно это окупает услугу.</p></div></div>
+      <div class="inc reveal"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div><h3>Сопровождение сделки</h3><p>Помогаем с договором и переоформлением до конца.</p></div></div>
+      <div class="inc guarantee reveal"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div><div><h3>Гарантия</h3><p>Не подобрали подходящий вариант — вернём предоплату.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="bot-sec">
+  <div class="wrap">
+    <div class="bot reveal">
+      <div class="bot-grid">
+        <div>
+          <span class="eyebrow on-dark">Telegram-бот</span>
+          <h2>Всё начинается с бота</h2>
+          <p>Оставьте параметры — и получайте подходящие варианты с фото и отчётом о проверке прямо в Telegram. Без звонков и долгих анкет.</p>
+          <a class="btn btn-primary" href="https://t.me/AvtoExpertkz" target="_blank" rel="noopener">
+            <svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.5 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>
+            Открыть бота
+          </a>
+        </div>
+        <div class="phone">
+          <div class="phone-top">
+            <span class="av"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.5 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></span>
+            <div><div class="nm">AutoPodbor bot</div><div class="st">в сети</div></div>
+          </div>
+          <div class="msg in">Привет! Какой бюджет и марка вас интересуют?</div>
+          <div class="msg out">До 13 млн ₸, Toyota Camry</div>
+          <div class="msg in">Для города или дальних поездок?</div>
+          <div class="msg out">В основном по городу</div>
+          <div class="msg in res"><span class="dot" style="background:#7CFFB0"></span>Нашёл 4 проверенных варианта — отправляю отчёты →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cars" style="background:var(--white)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Примеры работ</span>
+      <h2>Недавно подобранные авто</h2>
+      <p>Каждая машина прошла полную проверку и осмотр перед сделкой.</p>
+    </div>
+    <div class="car-grid">
+      <div class="card reveal">
+        <div class="ph"><span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>проверено</span>
+          <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 17h14M6.5 17l1.2-5.2a2 2 0 0 1 1.95-1.55h4.7a2 2 0 0 1 1.95 1.55L17.5 17"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg></div>
+        <div class="card-body"><div class="m">Toyota Camry, 2019</div><div class="pr">12 900 000 ₸</div><div class="res"><span>↓</span>Сэкономили клиенту 600 000 ₸ на торге</div></div>
+      </div>
+      <div class="card reveal">
+        <div class="ph"><span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>проверено</span>
+          <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 17h14M6.5 17l1.2-5.2a2 2 0 0 1 1.95-1.55h4.7a2 2 0 0 1 1.95 1.55L17.5 17"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg></div>
+        <div class="card-body"><div class="m">Hyundai Tucson, 2021</div><div class="pr">15 400 000 ₸</div><div class="res"><span>✕</span>Отсеяли 3 авто со скрытыми ДТП</div></div>
+      </div>
+      <div class="card reveal">
+        <div class="ph"><span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>проверено</span>
+          <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 17h14M6.5 17l1.2-5.2a2 2 0 0 1 1.95-1.55h4.7a2 2 0 0 1 1.95 1.55L17.5 17"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg></div>
+        <div class="card-body"><div class="m">Kia K5, 2020</div><div class="pr">13 100 000 ₸</div><div class="res"><span>✓</span>Чистая история, один владелец</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <div class="band reveal">
+      <div><div class="n">200+</div><div class="l">подобранных авто</div></div>
+      <div><div class="n">98%</div><div class="l">клиентов рекомендуют</div></div>
+      <div><div class="n">3–7</div><div class="l">дней в среднем на подбор</div></div>
+      <div><div class="n">15</div><div class="l">параметров проверки</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--white)">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:center;margin:0 auto 40px">
+      <span class="eyebrow">Вопросы</span>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <div class="q"><button aria-expanded="false"><span>Сколько стоит услуга?</span><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a"><p>Стоимость зависит от класса автомобиля и объёма проверки. Чаще всего услуга окупается за счёт торга — мы сбиваем цену больше, чем стоит сама работа. Точную сумму назовём после заявки в боте.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>Что если вы не найдёте машину?</span><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a"><p>Если за оговорённый срок мы не подберём подходящий под ваши критерии вариант — вернём предоплату. Вы ничем не рискуете.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>Сколько времени занимает подбор?</span><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a"><p>В среднем 3–7 дней. Срок зависит от того, насколько редкую конфигурацию вы ищете и насколько гибкий бюджет.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>В каком городе вы работаете?</span><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a"><p>Базово — Алматы и область. По другим городам — обсуждаем индивидуально, напишите в бот.</p></div></div>
+      <div class="q"><button aria-expanded="false"><span>Я уже нашёл машину сам — поможете только с проверкой?</span><span class="ai"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="a"><p>Да. Можем сделать только диагностику, проверку истории и юридической чистоты конкретного автомобиля перед покупкой.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Расскажите, какую машину ищете — остальное мы берём на себя</h2>
+      <p>Без обязательств. Опишите задачу в боте и получите первые варианты уже сегодня.</p>
+      <a class="btn btn-primary" href="https://t.me/AvtoExpertkz" target="_blank" rel="noopener" style="font-size:16px;padding:16px 28px">
+        <svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.5 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>
+        Подобрать авто в Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17l1.2-5.2a2 2 0 0 1 1.95-1.55h4.7a2 2 0 0 1 1.95 1.55L17.5 17M7 13.5h10"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg></span>
+          АвтоПодбор
+        </div>
+        <p style="font-size:14px;max-width:280px">Проверенные автомобили под ключ. Поиск, диагностика и торг — на нашей стороне.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://t.me/AvtoExpertkz" target="_blank" rel="noopener">Telegram</a>
+        <a href="#">+7 700 000 00 00</a>
+        <a href="#">hello@autopodbor.kz</a>
+      </div>
+    </div>
+    <div class="disclaimer">Демо-проект для портфолио. Цифры, цены и примеры автомобилей — иллюстративные.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr');
+  var onScroll=function(){ hdr.classList.toggle('scrolled', window.scrollY>8); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  document.querySelectorAll('.q button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      var a=btn.parentElement.querySelector('.a');
+      btn.setAttribute('aria-expanded', String(!open));
+      a.style.maxHeight = open ? '0' : (a.scrollHeight+'px');
+    });
+  });
+
+  var burger=document.getElementById('burger');
+  if(burger){ burger.addEventListener('click',function(){
+    document.querySelector('#how').scrollIntoView({behavior:'smooth'});
+  });}
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
