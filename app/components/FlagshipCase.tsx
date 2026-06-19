@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function FlagshipCase() {
   return (
     <div className="flagship reveal">
@@ -58,19 +60,24 @@ export default function FlagshipCase() {
       </div>
 
       <div className="visual">
-        {/*
-          CSS-макет панели «Уверенность в анализе». Когда будет реальный
-          скриншот — положи в /public и замени на:
-          import Image from "next/image";
-          <Image src="/trustscan.png" alt="TrustScan" width={520} height={360}
-                 style={{ width: "80%", height: "auto", borderRadius: 14 }} />
-        */}
-        <div className="dashboard" aria-hidden="true">
-          <div className="bar"><i /><i /><i /></div>
-          <div className="scan"><span className="t">GoPlus Security · контракт</span><span className="ok"><span className="d" />+40</span></div>
-          <div className="scan"><span className="t">DexScreener · рынок</span><span className="ok"><span className="d" />+30</span></div>
-          <div className="scan"><span className="t">Developer Reputation</span><span className="ok"><span className="d" />+20</span></div>
-          <div className="scan"><span className="t">Уверенность в анализе</span><span className="ok"><span className="d" />высокая</span></div>
+        {/* Реальные скриншоты продукта TrustScan в рамках телефона */}
+        <div className="phones">
+          <div className="phone phone-back">
+            <Image
+              src="/ts-market.png"
+              alt="TrustScan — рыночные данные и уверенность анализа"
+              width={720}
+              height={1154}
+            />
+          </div>
+          <div className="phone phone-front">
+            <Image
+              src="/ts-token.png"
+              alt="TrustScan — TrustScore токена, шкала 0–100"
+              width={720}
+              height={1142}
+            />
+          </div>
         </div>
       </div>
     </div>
